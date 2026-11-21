@@ -18,7 +18,8 @@ Row {
         "calibre-gui": " ".trim(),
         "org.pulseaudio.pavucontrol": " ".trim(),
         "VirtualBox": " ".trim(),
-        "thunar": "󰱼 ".trim(),
+        "thunar": " ".trim(),
+        "org.gnome.Nautilus": " ".trim(),
         "gimp": " ".trim(),
         "chromium": " ".trim()
     }
