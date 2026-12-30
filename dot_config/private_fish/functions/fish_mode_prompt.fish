@@ -1,4 +1,9 @@
 function fish_mode_prompt
+  if set -q NVIM
+    echo '(nvim) '
+    return
+  end
+
   switch $fish_bind_mode
     case default
       set_color --bold brred

@@ -1,5 +1,9 @@
 if status is-interactive
-    set -g fish_key_bindings fish_vi_key_bindings
+    if set -q NVIM
+        set -g fish_key_bindings fish_default_key_bindings
+    else
+        set -g fish_key_bindings fish_vi_key_bindings
+    end
 
     set -g fish_color_normal {{ .colors.light1 }}
     set -g fish_color_command {{ .colors.bright_green }} --bold 

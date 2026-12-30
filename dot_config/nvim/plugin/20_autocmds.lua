@@ -14,6 +14,17 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+vim.api.nvim_create_autocmd("TermOpen", {
+	group = vim.api.nvim_create_augroup("TerminalSettings", { clear = true }),
+	callback = function(args)
+		vim.cmd.startinsert()
+
+		if vim.api.nvim_win_get_config(0).relative == "" then
+			vim.keymap.set("t", "<C-[>", [[<C-\><C-n>]], { silent = true, desc = "Esc", buffer = args.buf })
+		end
+	end,
+})
+
 vim.api.nvim_create_autocmd({ "VimEnter", "VimResume", "UIEnter" }, {
 	group = vim.api.nvim_create_augroup("KittySetVarInEditor", { clear = true }),
 	callback = function()

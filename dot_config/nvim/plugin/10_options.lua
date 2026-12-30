@@ -1,8 +1,7 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 
--- Fish doesn't play all that well with others
-vim.opt.shell = "/bin/bash"
+vim.opt.shell = "/usr/bin/fish"
 
 vim.opt.encoding = "utf-8"
 
