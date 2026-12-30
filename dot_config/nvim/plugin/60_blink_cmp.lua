@@ -50,17 +50,6 @@ vim.api.nvim_create_autocmd({ "CmdlineEnter", "InsertEnter" }, {
 										icon = require("lspkind").symbolic(ctx.kind, {
 											mode = "symbol",
 										})
-
-										-- if LSP source, check for color derived from documentation
-										if vim.tbl_contains({ "LSP" }, ctx.source_name) then
-											local color_item = require("nvim-highlight-colors").format(
-												ctx.item.documentation,
-												{ kind = ctx.kind }
-											)
-											if color_item and color_item.abbr ~= "" then
-												icon = color_item.abbr
-											end
-										end
 									end
 
 									return icon .. ctx.icon_gap
@@ -73,14 +62,6 @@ vim.api.nvim_create_autocmd({ "CmdlineEnter", "InsertEnter" }, {
 										local dev_icon, dev_hl = require("nvim-web-devicons").get_icon(ctx.label)
 										if dev_icon then
 											hl = dev_hl
-										end
-									elseif vim.tbl_contains({ "LSP" }, ctx.source_name) then
-										local color_item = require("nvim-highlight-colors").format(
-											ctx.item.documentation,
-											{ kind = ctx.kind }
-										)
-										if color_item and color_item.abbr_hl_group then
-											hl = color_item.abbr_hl_group
 										end
 									end
 
@@ -100,14 +81,6 @@ vim.api.nvim_create_autocmd({ "CmdlineEnter", "InsertEnter" }, {
 										local dev_icon, dev_hl = require("nvim-web-devicons").get_icon(ctx.label)
 										if dev_icon then
 											hl = dev_hl
-										end
-									elseif vim.tbl_contains({ "LSP" }, ctx.source_name) then
-										local color_item = require("nvim-highlight-colors").format(
-											ctx.item.documentation,
-											{ kind = ctx.kind }
-										)
-										if color_item and color_item.abbr_hl_group then
-											hl = color_item.abbr_hl_group
 										end
 									end
 

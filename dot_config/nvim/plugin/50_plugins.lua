@@ -35,7 +35,6 @@ vim.api.nvim_create_autocmd("PackChanged", {
 vim.pack.add({
 	"https://github.com/aaronik/treewalker.nvim",
 	"https://github.com/antoinemadec/FixCursorHold.nvim",
-	"https://github.com/brenoprata10/nvim-highlight-colors",
 	"https://github.com/elanmed/fzf-lua-frecency.nvim",
 	"https://github.com/ellisonleao/gruvbox.nvim",
 	"https://github.com/nvim-mini/mini.nvim",
