@@ -19,9 +19,15 @@ bwrap \
     --setenv TERM "$TERM" \
     --setenv EDITOR "$EDITOR" \
     --setenv IS_IN_BWRAP_SANDBOX 1 \
-    --ro-bind /etc /etc \
-    --ro-bind /dev/null /etc/machine-id \
-    --ro-bind /dev/null /etc/hostname \
+    --tmpfs /etc \
+    --ro-bind /etc/resolv.conf /etc/resolv.conf \
+    --ro-bind /etc/nsswitch.conf /etc/nsswitch.conf \
+    --ro-bind /etc/hosts /etc/hosts \
+    --ro-bind /etc/ssl/certs /etc/ssl/certs \
+    --ro-bind /etc/ca-certificates /etc/ca-certificates \
+    --ro-bind /etc/protocols /etc/protocols \
+    --ro-bind /etc/services /etc/services \
+    --ro-bind /usr/share/zoneinfo/UTC /etc/localtime \
     --ro-bind /usr /usr \
     --symlink usr/bin /bin \
     --symlink usr/lib /lib \
