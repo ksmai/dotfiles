@@ -118,14 +118,3 @@ require("mini.operators").setup({
 		prefix = "gz",
 	},
 })
-
-require("mini.pairs").setup({
-	mappings = {
-		["("] = { neigh_pattern = "^[^\\][%s%])}]$" },
-		["["] = { neigh_pattern = "^[^\\][%s%])}]$" },
-		["{"] = { neigh_pattern = "^[^\\][%s%])}]$" },
-		['"'] = { neigh_pattern = "^[%s[({:][%s%])},]$" },
-		["'"] = { neigh_pattern = "^[%s[({:][%s%])},]$" },
-		["`"] = { neigh_pattern = "^[%s[({:][%s%])},]$" },
-	},
-})
