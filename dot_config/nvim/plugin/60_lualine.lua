@@ -96,7 +96,7 @@ local lualine_b_inactive = {
 }
 
 local lualine_b = {
-	vim.tbl_extend("force", {}, lualine_b_inactive[1], {
+	vim.tbl_deep_extend("force", {}, lualine_b_inactive[1], {
 		color = function()
 			if vim.fn.mode(1) ~= "n" then
 				return
@@ -127,13 +127,14 @@ local lualine_c_inactive = {
 }
 
 local lualine_c = {
-	vim.tbl_extend("force", {}, lualine_c_inactive[1], {
+	vim.tbl_deep_extend("force", {}, lualine_c_inactive[1], {
 		color = function()
-			if vim.fn.mode(1) ~= "n" then
+			if vim.fn.mode(1) ~= "n" or vim.bo.filetype == "fugitive" then
 				return
 			end
 
-			if not vim.startswith(vim.api.nvim_buf_get_name(0), "fugitive:///") then
+			local buf_name = vim.api.nvim_buf_get_name(0)
+			if not vim.startswith(buf_name, "fugitive:///") then
 				return
 			end
 
