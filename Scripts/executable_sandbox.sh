@@ -10,6 +10,7 @@ fi
 bwrap \
     --unshare-all \
     --share-net \
+    --hostname sandbox \
     --die-with-parent \
     --clearenv \
     --setenv HOME "$HOME" \
@@ -19,6 +20,8 @@ bwrap \
     --setenv EDITOR "$EDITOR" \
     --setenv IS_IN_BWRAP_SANDBOX 1 \
     --ro-bind /etc /etc \
+    --ro-bind /dev/null /etc/machine-id \
+    --ro-bind /dev/null /etc/hostname \
     --ro-bind /usr /usr \
     --symlink usr/bin /bin \
     --symlink usr/lib /lib \
