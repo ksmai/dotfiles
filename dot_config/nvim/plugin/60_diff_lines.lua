@@ -10,16 +10,12 @@ end, {
 })
 
 vim.keymap.set("n", "gzd", function()
-	local set_opfunc = vim.fn[vim.api.nvim_exec2(
-		[[
-			func s:set_opfunc(val)
-				let &opfunc = a:val
-			endfunc
-			echon get(function('s:set_opfunc'), 'name')
-		]],
-		{ output = true }
-	).output]
-	set_opfunc(H.operatorfunc)
+	vim.o.operatorfunc = function()
+		local line1 = vim.api.nvim_buf_get_mark(0, "[")[1]
+		local line2 = vim.api.nvim_buf_get_mark(0, "]")[1]
+		H.handle_diff_lines(line1, line2)
+	end
+
 	return "g@"
 end, { expr = true, desc = "DiffLines" })
 
@@ -31,12 +27,6 @@ vim.keymap.set("x", "gzd", function()
 	local line2 = vim.api.nvim_buf_get_mark(0, ">")[1]
 	H.handle_diff_lines(line1, line2)
 end, { desc = "DiffLines selected lines" })
-
-H.operatorfunc = function()
-	local line1 = vim.api.nvim_buf_get_mark(0, "[")[1]
-	local line2 = vim.api.nvim_buf_get_mark(0, "]")[1]
-	H.handle_diff_lines(line1, line2)
-end
 
 H.handle_diff_lines = function(line1, line2)
 	if not H.has_step_one() then
