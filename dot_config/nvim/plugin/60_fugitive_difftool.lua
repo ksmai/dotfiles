@@ -41,6 +41,8 @@ vim.keymap.set("n", "<S-Tab>", function()
 	H.handle_tab({ forward = false })
 end, { desc = "Prev hunk/quickfix item" })
 
+vim.keymap.set("n", "<leader>dh", "<cmd>DiffUnified @<cr>", { desc = "DiffUnified @", silent = true })
+
 H.handle_autodiff = function(buf)
 	local autodiff, filename = H.is_autodiff(buf)
 	if not autodiff or filename == nil then

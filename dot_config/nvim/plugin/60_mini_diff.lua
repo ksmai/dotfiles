@@ -33,6 +33,8 @@ vim.keymap.set(
 	{ remap = true, desc = "Reset current hunk", silent = true }
 )
 
+vim.keymap.set("n", "<leader>ds", "<cmd>DiffVSplit<cr>", { desc = "DiffVSplit", silent = true })
+
 vim.api.nvim_create_user_command("DiffVSplit", function()
 	local data = MiniDiff.get_buf_data()
 	if data == nil or data.ref_text == nil then
