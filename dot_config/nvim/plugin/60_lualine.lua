@@ -81,7 +81,7 @@ end
 
 aerial.get_location = get_location_with_fugitive
 
-local lualine_b = {
+local lualine_b_inactive = {
 	{
 		"FugitiveHead",
 		fmt = function(s)
@@ -95,13 +95,56 @@ local lualine_b = {
 	},
 }
 
-local lualine_c = {
+local lualine_b = {
+	vim.tbl_extend("force", {}, lualine_b_inactive[1], {
+		color = function()
+			if vim.fn.mode(1) ~= "n" then
+				return
+			end
+
+			local branch = vim.fn.FugitiveHead()
+			if branch ~= "main" and branch ~= "master" then
+				return
+			end
+
+			local bg = vim.api.nvim_get_hl(0, { name = "lualine_b_normal", link = false }).bg
+			local fg = vim.api.nvim_get_hl(0, { name = "DiagnosticWarn", link = false }).fg
+			return {
+				fg = string.format("#%06x", fg),
+				bg = string.format("#%06x", bg),
+			}
+		end,
+	}),
+}
+
+local lualine_c_inactive = {
 	{
 		"filename",
 		file_status = true,
 		newfile_status = true,
 		path = 1,
 	},
+}
+
+local lualine_c = {
+	vim.tbl_extend("force", {}, lualine_c_inactive[1], {
+		color = function()
+			if vim.fn.mode(1) ~= "n" then
+				return
+			end
+
+			if not vim.startswith(vim.api.nvim_buf_get_name(0), "fugitive:///") then
+				return
+			end
+
+			local bg = vim.api.nvim_get_hl(0, { name = "lualine_c_normal", link = false }).bg
+			local fg = vim.api.nvim_get_hl(0, { name = "DiagnosticFloatingWarn", link = false }).fg
+			return {
+				fg = string.format("#%06x", fg),
+				bg = string.format("#%06x", bg),
+			}
+		end,
+	}),
 }
 
 local encoding = {
@@ -123,18 +166,14 @@ local fileformat = {
 	},
 }
 
-local lualine_x = {
-	encoding,
-	fileformat,
-	{
-		minidiff_hunk_count,
-	},
-}
-
 local lualine_x_inactive = {
 	encoding,
 	fileformat,
 }
+
+local lualine_x = vim.list_extend(vim.list_slice(lualine_x_inactive), {
+	{ minidiff_hunk_count },
+})
 
 local lualine_y = {
 	{
@@ -179,8 +218,8 @@ require("lualine").setup({
 		lualine_z = lualine_z,
 	},
 	inactive_sections = {
-		lualine_b = lualine_b,
-		lualine_c = lualine_c,
+		lualine_b = lualine_b_inactive,
+		lualine_c = lualine_c_inactive,
 		lualine_x = lualine_x_inactive,
 		lualine_y = lualine_y,
 		lualine_z = lualine_z,
