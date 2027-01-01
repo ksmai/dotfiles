@@ -208,7 +208,7 @@ require("lualine").setup({
 		theme = "gruvbox",
 		disabled_filetypes = {
 			statusline = {},
-			winbar = { "dap-view", "dap-view-term", "dap-repl" },
+			winbar = { "dap-view", "dap-view-term", "dap-repl", "rest_nvim_result" },
 		},
 	},
 	sections = {
