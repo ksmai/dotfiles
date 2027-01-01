@@ -113,8 +113,18 @@ require("mini.splitjoin").setup({
 	},
 })
 
-require("mini.operators").setup({
-	replace = {
-		prefix = "gz",
-	},
+local MiniOperators = require("mini.operators")
+MiniOperators.setup({
+	replace = { prefix = "" },
+	exchange = { prefix = "" },
+})
+MiniOperators.make_mappings("replace", {
+	textobject = "yr",
+	line = "yrr",
+	selection = "R",
+})
+MiniOperators.make_mappings("exchange", {
+	textobject = "yx",
+	line = "yxx",
+	selection = "X",
 })

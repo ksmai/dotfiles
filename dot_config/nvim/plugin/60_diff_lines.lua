@@ -9,7 +9,7 @@ end, {
 	range = true,
 })
 
-vim.keymap.set("n", "gzd", function()
+vim.keymap.set("n", "yd", function()
 	vim.o.operatorfunc = function()
 		local line1 = vim.api.nvim_buf_get_mark(0, "[")[1]
 		local line2 = vim.api.nvim_buf_get_mark(0, "]")[1]
@@ -19,9 +19,9 @@ vim.keymap.set("n", "gzd", function()
 	return "g@"
 end, { expr = true, desc = "DiffLines" })
 
-vim.keymap.set("n", "gzdd", "gzd_", { remap = true, desc = "DiffLines current line" })
+vim.keymap.set("n", "ydd", "yd_", { remap = true, desc = "DiffLines current line" })
 
-vim.keymap.set("x", "gzd", function()
+vim.keymap.set("x", "D", function()
 	vim.cmd.normal({ "\27", bang = true })
 	local line1 = vim.api.nvim_buf_get_mark(0, "<")[1]
 	local line2 = vim.api.nvim_buf_get_mark(0, ">")[1]
