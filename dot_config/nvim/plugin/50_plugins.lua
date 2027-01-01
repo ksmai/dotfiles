@@ -33,6 +33,8 @@ vim.api.nvim_create_autocmd("PackChanged", {
 })
 
 vim.pack.add({
+	"https://github.com/3rd/diagram.nvim",
+	"https://github.com/3rd/image.nvim",
 	"https://github.com/aaronik/treewalker.nvim",
 	"https://github.com/antoinemadec/FixCursorHold.nvim",
 	"https://github.com/elanmed/fzf-lua-frecency.nvim",
@@ -60,6 +62,7 @@ vim.pack.add({
 	"https://github.com/nvim-neotest/nvim-nio",
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/onsails/lspkind.nvim",
+	"https://github.com/OXY2DEV/markview.nvim",
 	"https://github.com/stevearc/aerial.nvim",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/stevearc/oil.nvim",
@@ -128,3 +131,16 @@ MiniOperators.make_mappings("exchange", {
 	line = "yxx",
 	selection = "X",
 })
+
+require("markview").setup({
+	markdown = {
+		headings = {
+			org_indent = true,
+		},
+	},
+})
+vim.api.nvim_set_keymap("n", "<leader>cm", "<cmd>Markview toggle<cr>", { desc = "Toggle markview preview" })
+
+require("image").setup({})
+
+require("diagram").setup({})
