@@ -42,8 +42,6 @@ local function get_location_with_fugitive(exact)
 	end
 
 	local config = require("aerial.config")
-	local kind = "Interface"
-	local icon = config.get_icon(0, "Interface")
 
 	ret = {}
 
@@ -52,8 +50,8 @@ local function get_location_with_fugitive(exact)
 		local heading = vim.api.nvim_buf_get_lines(0, heading_line - 1, heading_line, false)[1]
 		if heading then
 			table.insert(ret, {
-				kind = kind,
-				icon = icon,
+				kind = "Interface",
+				icon = config.get_icon(0, "Interface"),
 				name = heading,
 				lnum = heading_line - 1,
 				col = 0,
@@ -66,8 +64,8 @@ local function get_location_with_fugitive(exact)
 
 			if filename then
 				table.insert(ret, {
-					kind = kind,
-					icon = icon,
+					kind = "Function",
+					icon = config.get_icon(0, "Function"),
 					name = filename,
 					lnum = file_line - 1,
 					col = 0,
