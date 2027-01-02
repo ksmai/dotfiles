@@ -47,6 +47,7 @@ vim.keymap.set("n", "<leader>fg", function()
 		fzf_opts = {
 			["--no-sort"] = true,
 		},
+		multiline = 2,
 	})
 end, { desc = "Live grep" })
 
@@ -55,6 +56,7 @@ vim.keymap.set("n", "<leader>fw", function()
 		fzf_opts = {
 			["--no-sort"] = true,
 		},
+		multiline = 2,
 	})
 end, { desc = "Find word under cursor" })
 
@@ -63,6 +65,7 @@ vim.keymap.set("n", "<leader>fW", function()
 		fzf_opts = {
 			["--no-sort"] = true,
 		},
+		multiline = 2,
 	})
 end, { desc = "Find WORD under cursor" })
 
@@ -71,6 +74,7 @@ vim.keymap.set("x", "<leader>fw", function()
 		fzf_opts = {
 			["--no-sort"] = true,
 		},
+		multiline = 2,
 	})
 end, { desc = "Find selected word" })
 
