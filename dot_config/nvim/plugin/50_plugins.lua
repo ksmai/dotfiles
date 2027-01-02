@@ -10,25 +10,68 @@ vim.g.nremap = {
 }
 vim.g.xremap = vim.g.nremap
 
+local function make_lua_files_loadable(path, files)
+	for _, rel_path in ipairs(files) do
+		local src = vim.fs.joinpath(path, rel_path)
+		local dst = vim.fs.joinpath(path, "lua", rel_path)
+
+		if vim.fn.filereadable(src) == 1 then
+			vim.fn.mkdir(vim.fs.dirname(dst), "p")
+			vim.fn.writefile(vim.fn.readfile(src, "b"), dst, "b")
+		else
+			vim.notify("failed to find file: " .. src, vim.log.levels.ERROR)
+		end
+	end
+end
+
+local pack_changed_hooks = {
+	["mason.nvim"] = function()
+		vim.cmd("MasonUpdate")
+	end,
+
+	["nvim-treesitter"] = function()
+		vim.cmd("TSUpdate")
+	end,
+
+	["lua-mimetypes"] = function(ev)
+		make_lua_files_loadable(ev.data.path, {
+			"mimetypes.lua",
+			"mimetypes/extensions.lua",
+			"mimetypes/filenames.lua",
+			"mimetypes/generated.lua",
+		})
+	end,
+
+	["xml2lua"] = function(ev)
+		make_lua_files_loadable(ev.data.path, {
+			"xml2lua.lua",
+			"XmlParser.lua",
+			"xmlhandler/dom.lua",
+			"xmlhandler/print.lua",
+			"xmlhandler/tree.lua",
+		})
+	end,
+}
+
 vim.api.nvim_create_autocmd("PackChanged", {
+	group = vim.api.nvim_create_augroup("PackChanged", { clear = true }),
 	callback = function(ev)
 		local name, kind = ev.data.spec.name, ev.data.kind
 
-		if kind == "install" or kind == "update" then
-			if name == "mason.nvim" then
-				if not ev.data.active then
-					vim.cmd.packadd("mason.nvim")
-				end
-				vim.cmd("MasonUpdate")
-			end
-
-			if name == "nvim-treesitter" then
-				if not ev.data.active then
-					vim.cmd.packadd("nvim-treesitter")
-				end
-				vim.cmd("TSUpdate")
-			end
+		if kind ~= "install" and kind ~= "update" then
+			return
 		end
+
+		local hook = pack_changed_hooks[name]
+		if not hook then
+			return
+		end
+
+		if not ev.data.active then
+			vim.cmd.packadd(name)
+		end
+
+		hook(ev)
 	end,
 })
 
