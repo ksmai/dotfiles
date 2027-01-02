@@ -2,6 +2,7 @@ require("oil").setup({
 	default_file_explorer = true,
 	view_options = { show_hidden = true },
 	use_default_keymaps = false,
+	cleanup_delay_ms = 60000,
 	keymaps = {
 		["<CR>"] = "actions.select",
 		["<F4>"] = "actions.preview",
